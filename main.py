@@ -14,6 +14,11 @@ LINE = "I opened 47 tabs to fix one typo: tab 1 said the word was wrong, tab 2 s
 
 
 def main():
+    # The gate refuses anything outside 1-200 characters or only
+    # whitespace; fail loudly here instead of writing an entry the
+    # sealed scorer would reject.
+    if not (1 <= len(LINE) <= 200) or not LINE.strip():
+        raise SystemExit("entry line fails the 1-200 character gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
